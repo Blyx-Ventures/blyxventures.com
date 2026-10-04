@@ -8,7 +8,7 @@ export function initializeServiceAudience() {
     document.querySelectorAll('[data-audience]').forEach((region) => {
       region.hidden = region.dataset.audience !== audience;
     });
-    document.querySelectorAll('[data-surveillance-inquiry]').forEach((link) => {
+    document.querySelectorAll('[data-service-inquiry], [data-surveillance-inquiry]').forEach((link) => {
       const url = new URL(link.href);
       url.searchParams.set('audience', audience);
       link.href = `${url.pathname}${url.search}${url.hash}`;
