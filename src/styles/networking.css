@@ -1,0 +1,111 @@
+/* Networking follows the shared service reference structure. */
+.networking-page [hidden] { display: none !important; }
+.networking-page .networking-hero {
+  min-height: calc(100svh - var(--header-height) - var(--border-width));
+  background: var(--color-background);
+}
+.networking-page .networking-hero::after { content: none; }
+.networking-page .service-hero-inner { padding-block: var(--space-5); }
+.networking-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-4);
+}
+.networking-context .eyebrow { margin: 0; }
+.networking-hero-layout { position: relative; }
+.networking-page .networking-hero h1 {
+  max-width: 16ch;
+  font-size: var(--type-display-xl);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  margin-bottom: var(--space-6);
+}
+.networking-hero h1 span { color: var(--color-brand-strong); }
+.networking-hero h1 > span[data-audience] { color: inherit; }
+.networking-page .service-hero-copy {
+  max-width: 48ch;
+  min-height: 4.65em;
+  font-size: var(--type-body-lg);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+}
+.networking-hero-media {
+  position: relative;
+  width: min(100%, 34rem);
+  margin: var(--space-8) 0 0;
+  aspect-ratio: 2 / 1;
+}
+.networking-hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% center;
+
+}
+.networking-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--color-background), transparent 30%),
+    linear-gradient(to bottom, var(--color-background), transparent 12%, transparent 86%, var(--color-background));
+}
+@media (min-width: 64rem) {
+  .networking-hero-layout .audience-switch {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    z-index: 2;
+    margin: 0;
+    background: var(--color-background);
+  }
+  .networking-hero-layout:has(.networking-hero-media:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .networking-hero-layout:has(.networking-hero-media:not([hidden])) h1 {
+    font-size: var(--type-display-lg);
+  }
+  .networking-hero-media {
+    --image-extension: clamp(6rem, 15vw, 12rem);
+    width: 100%;
+    max-width: calc(100svh - 13rem);
+    margin: 0;
+    aspect-ratio: 1;
+    justify-self: end;
+  }
+  .networking-hero-media img,
+  .networking-hero-media::after {
+    position: absolute;
+    inset: auto auto auto 0;
+    top: calc(-1 * var(--space-8));
+    width: calc(100% + var(--image-extension));
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .networking-hero-media img { max-width: none; object-position: 66% center; }
+}
+
+.networking-benefits { background: var(--color-surface-subtle); }
+.networking-benefits-heading { margin-bottom: var(--content-gap); }
+.networking-benefits-heading h2 { margin-bottom: 0; }
+.networking-benefits h2, .networking-questions h2 { font-size: var(--type-heading-2); }
+.networking-questions { background: var(--color-surface); }
+.networking-questions-layout { display: grid; gap: var(--content-gap); }
+.networking-answers details { border-top: var(--border-width) solid var(--color-border); }
+.networking-answers details:last-child { border-bottom: var(--border-width) solid var(--color-border); }
+.networking-answers summary { cursor: pointer; padding-block: var(--space-5); font-size: var(--type-body-lg); font-weight: var(--weight-semibold); }
+.networking-answers p { color: var(--color-text-muted); max-width: var(--width-reading); margin: 0 0 var(--space-5); }
+@media (min-width: 48rem) {
+  .networking-questions-layout { grid-template-columns: 1fr 1fr; }
+}
+
+.networking-hero-media picture { display: contents; }
